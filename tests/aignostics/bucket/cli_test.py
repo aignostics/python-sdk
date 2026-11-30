@@ -94,7 +94,7 @@ def test_cli_bucket_flow(runner: CliRunner, tmpdir, record_property) -> None:  #
         assert file_path in normalize_output(result.stdout)
 
     # Step 4: Download the files to a subdirectory and verify they match content-wise
-    result = runner.invoke(cli, ["bucket", "download", test_prefix, "--destination", tmpdir / "downloaded"])
+    result = runner.invoke(cli, ["bucket", "download", test_prefix, "--destination", str(tmpdir / "downloaded")])
     assert result.exit_code == 0
     assert "Summary: 9 downloaded, 0 failed, 9 total" in result.output
 
