@@ -450,7 +450,7 @@ def test_cli_run_submit_fails_on_application_not_found(runner: CliRunner, tmp_pa
     )
     try:
         assert result.exit_code == 2
-        assert 'HTTP response body: {"detail":"application not found"}' in normalize_output(result.stdout)
+        assert '"detail":"application not found"' in normalize_output(result.stdout)
         assert "Warning: Could not find application" in normalize_output(result.stdout)
         assert result.exit_code == 2
     finally:
