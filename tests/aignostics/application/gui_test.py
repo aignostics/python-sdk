@@ -75,7 +75,7 @@ async def test_gui_cli_submit_to_run_result_delete(
             "external_id;checksum_base64_crc32c;resolution_mpp;width_px;height_px;staining_method;tissue;disease;"
         )
         csv_content += "platform_bucket_url\n"
-        csv_content += ";5onqtA==;0.26268186053789266;7447;7196;H&E;LUNG;LUNG_CANCER;gs://bucket/test"
+        csv_content += "dummy.svs;5onqtA==;0.26268186053789266;7447;7196;H&E;LUNG;LUNG_CANCER;gs://bucket/test"
         csv_path = tmp_path / "dummy.csv"
         csv_path.write_text(csv_content)
         result = await to_thread(
