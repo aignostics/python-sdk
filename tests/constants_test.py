@@ -92,7 +92,7 @@ HETA_EXPECTED_RESULT_FILES = {
 match os.getenv("AIGNOSTICS_PLATFORM_ENVIRONMENT", "production"):
     case "production":
         TEST_APPLICATION_ID = "test-app"
-        TEST_APPLICATION_VERSION = "1.3.0"
+        TEST_APPLICATION_VERSION = "2.2.0"
 
         HETA_APPLICATION_ID = "he-tme"
         HETA_APPLICATION_VERSION = "2.1.2"
@@ -107,7 +107,7 @@ match os.getenv("AIGNOSTICS_PLATFORM_ENVIRONMENT", "production"):
 
     case "staging":
         TEST_APPLICATION_ID = "test-app"
-        TEST_APPLICATION_VERSION = "1.3.0"
+        TEST_APPLICATION_VERSION = "2.2.0"
 
         HETA_APPLICATION_ID = "he-tme"
         HETA_APPLICATION_VERSION = "2.1.2"
