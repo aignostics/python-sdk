@@ -70,7 +70,7 @@ iteration happens inside `nox`, driven by the `test_*_matrix` make targets.
   `experimental: true` (job-level `continue-on-error`).
 
 Each test category is a **step** using `./.github/actions/run-tests`, all with
-`continue-on-error: true`, so every suite runs and Codecov always gets a
+`continue-on-error: true`, so every suite runs and SonarQube always gets a
 complete report. A final **`Assert no test failures`** gate step fails the job
 if any category failed.
 
@@ -101,7 +101,7 @@ will not run in CI (the matrix targets filter by marker). The full marker list
 
 Skip/enable labels & commit shortcuts: `skip:ci`, `build:native:only`,
 `skip:test:matrix-runner`, `skip:test:{unit,integration,e2e,long_running}`,
-`enable:test:very_long_running`, `skip:codecov`.
+`enable:test:very_long_running`.
 
 ```bash
 gh pr edit --add-label "skip:test:long_running"
@@ -170,9 +170,8 @@ can push.
 
 Reproduce locally with the same make targets CI uses: `make lint`,
 `make test_unit` / `test_integration` / `test_e2e` (E2E needs `.env`),
-`make dist_native`, `uv run pip-audit`. Coverage minimum is enforced via
-Codecov (see `codecov.yml`). For scheduled-job failures, check the workflow run
-logs (usual causes: API changes in the target environment, expired
+`make dist_native`, `uv run pip-audit`. CI enforces no coverage minimum.
+For scheduled-job failures, check the workflow run logs (usual causes: API changes in the target environment, expired
 credentials).
 
 Run scheduled workflows manually:

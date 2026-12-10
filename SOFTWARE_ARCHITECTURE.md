@@ -333,7 +333,7 @@ flowchart TD
 
 - **Unit and E2E Testing with pytest**: Comprehensive test suite with parallel execution
 - **Matrix Testing with Nox**: Multi-environment testing across Python versions
-- **Test Coverage Reporting**: Codecov integration with coverage artifacts
+- **Test Coverage Reporting**: SonarQube integration with coverage artifacts
 - **Regression Testing**: Automated detection of breaking changes
 
 **Security & Compliance:**

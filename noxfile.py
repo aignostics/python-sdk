@@ -898,7 +898,7 @@ def _run_test_suite(session: nox.Session, marker: str = "", cov_append: bool = F
     report_type = _get_report_type(session, custom_marker)
 
     # Run parallel and sequential tests, collecting failures so that coverage always
-    # executes even when some tests fail. This ensures Codecov always receives a
+    # executes even when some tests fail. This ensures SonarQube always receives a
     # complete report (all JUnit XML files, full accumulated coverage) regardless of
     # individual test failures.
     failure: CommandFailed | None = None
@@ -917,7 +917,7 @@ def _run_test_suite(session: nox.Session, marker: str = "", cov_append: bool = F
         failure = failure or exc
 
     # Always generate the coverage report so reports/coverage.xml and reports/coverage.md
-    # are up-to-date for the Codecov upload step even when tests fail.
+    # are up-to-date for the SonarQube scan step even when tests fail.
     # Note: This will be called multiple times, which is fine as it updates the same report
     _generate_coverage_report(session)
 

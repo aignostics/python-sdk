@@ -295,7 +295,6 @@ uv run nox -s dist    # Package building
 - **Aignostics Platform API**: Authentication and service integration for E2E tests
 - **PyPI**: Package publishing and distribution
 - **Read The Docs**: Automated documentation deployment
-- **Codecov**: Test coverage reporting and analysis
 - **SonarQube**: Code quality and security analysis
 - **Slack**: Release notifications and alerts
 

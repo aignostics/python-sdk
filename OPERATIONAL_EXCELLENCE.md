@@ -7,7 +7,7 @@ transparency. This includes (1) making the complete
 available on GitHub](https://github.com/aignostics/python-sdk/), maintaining a
 (2)
 [A-grade code quality](https://sonarcloud.io/summary/new_code?id=aignostics_python-sdk)
-with [high test coverage](https://app.codecov.io/gh/aignostics/python-sdk) in
+with [high test coverage](https://sonarcloud.io/component_measures?id=aignostics_python-sdk&metric=coverage) in
 all releases, (3) achieving
 [A-grade security](https://sonarcloud.io/summary/new_code?id=aignostics_python-sdk)
 with
@@ -23,7 +23,7 @@ more about how we handle [security](https://aignostics.readthedocs.io/en/latest/
 3. Complete set of [pre-commit](https://pre-commit.com/) hooks including [detect-secrets](https://github.com/Yelp/detect-secrets) and [pygrep](https://github.com/pre-commit/pygrep-hooks)
 4. Unit and E2E testing with [pytest](https://docs.pytest.org/en/stable/) including parallel test execution
 5. Matrix testing in multiple environments with [nox](https://nox.thea.codes/en/stable/)
-6. Test coverage reported with [Codecov](https://codecov.io/) and published as release artifact
+6. Test coverage reported with [SonarQube](https://www.sonarsource.com/products/sonarcloud) and published as release artifact
 7. CI/CD pipeline automated with [GitHub Actions](https://github.com/features/actions) with parallel and reusable workflows, including scheduled testing, release automation, and multiple reporting channels and formats
 8. CI/CD pipeline can be run locally with [act](https://github.com/nektos/act)
 9. Code quality and security checks with [SonarQube](https://www.sonarsource.com/products/sonarcloud) and [GitHub CodeQL](https://codeql.github.com/)

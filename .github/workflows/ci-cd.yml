@@ -126,7 +126,6 @@ jobs:
       commit_message: ${{ needs.get-commit-message.outputs.commit_message }}
     permissions:
       contents: read
-      id-token: write # Codecov OIDC upload
     secrets:
       AIGNOSTICS_REFRESH_TOKEN_STAGING: ${{ secrets.AIGNOSTICS_REFRESH_TOKEN_STAGING }}
       AIGNOSTICS_REFRESH_TOKEN_PRODUCTION: ${{ secrets.AIGNOSTICS_REFRESH_TOKEN_PRODUCTION }}
