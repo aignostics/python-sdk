@@ -54,7 +54,6 @@ jobs:
       matrix: ${{ fromJSON(needs.generate-matrix.outputs.matrix) }}
     permissions:
       contents: read
-      id-token: write # Codecov OIDC upload
     steps:
 
       - name: Checkout
@@ -129,8 +128,7 @@ jobs:
 
       # All test steps use continue-on-error: true so that every test suite
       # always runs regardless of whether earlier suites failed. This ensures
-      # Codecov always receives a complete coverage report (partial reports
-      # cause the coverage badge to read lower than the true value).
+      # SonarQube always receives a complete coverage report.
       # A single "Assert no test failures" gate step at the end surfaces any
       # failures and fails the job — so the workflow still fails correctly.
 
@@ -211,30 +209,6 @@ jobs:
             reports/coverage_html
           retention-days: 7
 
-      - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        if: |
-          !cancelled() &&
-          (env.GITHUB_WORKFLOW_RUNTIME != 'ACT') &&
-          matrix.runner == 'ubuntu-latest' &&
-          !contains(inputs.commit_message, 'skip:codecov') &&
-          !contains(github.event.pull_request.labels.*.name, 'skip:codecov')
-        with:
-          use_oidc: true
-          slug: aignostics/python-sdk
-
-      - name: Upload test results to Codecov
-        if: |
-          !cancelled() &&
-          (env.GITHUB_WORKFLOW_RUNTIME != 'ACT') &&
-          matrix.runner == 'ubuntu-latest' &&
-          !contains(inputs.commit_message, 'skip:codecov') &&
-          !contains(github.event.pull_request.labels.*.name, 'skip:codecov')
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          use_oidc: true
-          report_type: test_results
-
       - name: SonarQube Scan
         if: ${{ !cancelled() && (env.GITHUB_WORKFLOW_RUNTIME != 'ACT') && matrix.runner == 'ubuntu-latest' }}
         uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9 # v8.3.0
@@ -244,7 +218,7 @@ jobs:
 
       - name: Assert no test failures
         # Single gate that fails the job if any test suite failed. Kept last so
-        # that all reporting steps (Codecov, SonarQube, artifact upload) always
+        # that all reporting steps (SonarQube, artifact upload) always
         # run to completion before the job is marked as failed.
         if: ${{ !cancelled() }}
         shell: bash

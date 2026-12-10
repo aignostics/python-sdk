@@ -18,8 +18,6 @@
   "automerge": true,
   "automergeStrategy": "squash",
 
-  // CI reads this label: skip:codecov skips the Codecov upload.
-  "labels": ["skip:codecov"],
   // .github/labels.yml defines these labels.
   "addLabels": ["renovate", "{{{manager}}}"],
 

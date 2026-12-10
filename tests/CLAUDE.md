@@ -90,8 +90,8 @@ See `nocache_test.py` for the full decorator / client / edge-case coverage.
 
 ## Coverage
 
-Enforced by Codecov, not by any in-repo dict: project target 70%, patch target
-75% (`codecov.yml`). Local report:
+CI enforces no coverage threshold. SonarQube reads `reports/coverage.xml`, and
+the test workflow uploads it as an artifact. Local report:
 
 ```bash
 uv run pytest --cov=aignostics --cov-report=html

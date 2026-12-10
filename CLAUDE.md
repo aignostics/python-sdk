@@ -90,7 +90,7 @@ make audit           # Security and license compliance checks
 
 **Testing:**
 
-* Coverage thresholds live in `codecov.yml` (project/patch targets). There is no local `--fail-under` gate.
+* CI enforces no coverage threshold. There is no local `--fail-under` gate.
 * Default timeout: 10 seconds (override with `@pytest.mark.timeout(timeout=N)`)
 * Use `uv run pytest tests/path/to/test.py::test_function` for single tests
 * See **Testing Workflow** section below for complete marker documentation
@@ -492,7 +492,6 @@ def action_command(param: str):
 
 ### Testing Requirements
 
-* Coverage targets defined in `codecov.yml`
 * Unit tests for all public methods
 * Integration tests for CLI commands
 * Mock external dependencies
@@ -680,9 +679,9 @@ uv run pytest -m sequential tests/
 
 ### Coverage Requirements
 
-Thresholds are enforced by Codecov (see `codecov.yml`), not a local
-`--fail-under`. Coverage settings — source paths, `omit` list, branch/parallel
-mode — live in `[tool.coverage.run]` in `pyproject.toml`.
+CI enforces no coverage threshold, and there is no local `--fail-under`.
+SonarQube reads `reports/coverage.xml`. Coverage settings — source paths,
+`omit` list, branch/parallel mode — live in `[tool.coverage.run]` in `pyproject.toml`.
 
 ```bash
 # Coverage is collected automatically by `make test` (pytest-cov)
