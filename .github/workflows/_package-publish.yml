@@ -123,7 +123,7 @@ jobs:
               cd "$dir"
               if [ -f "aignostics.7z" ]; then
                 echo "Extracting aignostics.7z for $platform_name"
-                7z x aignostics.7z -o"extracted/"
+                7z x -snld20 aignostics.7z -o"extracted/"
                 cd extracted/
                 zip -ryX "../../../dist_native_zipped/aignostics-$VERSION-$platform_name.zip" .
                 cd ..
