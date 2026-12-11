@@ -105,6 +105,7 @@ dependencies = [
     "jsf>=0.11.2,<1",
     "jsonschema[format-nongpl]>=4.25.1,<5",
     "loguru>=0.7.3,<1",
+    "meteorjson[orjson]>=3.13.0,<4", # replaces orjson (via nicegui), see exclude-dependencies
     "msgpack>=1.2.3", # GHSA-6v7p-g79w-8964 (>=1.2.1); CVE-2026-114613 (>=1.2.3)
     "openslide-bin>=4.0.0.10,<5",
     "openslide-python>=1.4.3,<2",
@@ -236,6 +237,8 @@ override-dependencies = [ # https://github.com/astral-sh/uv/issues/4422
     "pymdown-extensions>=11.0.0", # GHSA-9xwg-3r6f-jcx2
 ]
 exclude-newer = "5 days" # Renovate's minimumReleaseAge, also for transitive deps that lock file maintenance refreshes
+exclude-dependencies = ["orjson"] # CVE-2026-111182, CVE-2026-111186, CVE-2026-111189, CVE-2026-120505, CVE-2026-120506, no fix
+exclude-newer-package = { meteorjson = "2026-12-10T00:00:00Z", meteorjson-orjson = "2026-12-10T00:00:00Z" } # TODO: remove after 2026-12-14
 
 [tool.uv.sources]
 # No additional sources outside of src/ yet
