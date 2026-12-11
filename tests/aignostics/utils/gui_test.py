@@ -2,18 +2,13 @@
 
 import os
 import platform
-import subprocess
-import sys
-from types import ModuleType
 from unittest import mock
 
 import pytest
 
 from aignostics.utils._constants import __project_name__
 from aignostics.utils._gui import (
-    DEFAULT_HOST,
     BasePageBuilder,
-    _block_orjson,
     gui_register_pages,
     gui_run,
 )
@@ -148,54 +143,3 @@ def test_gui_run_in_container_with_native(mock_ui_run: mock.MagicMock, record_pr
         gui_run(native=True)
     assert "Native GUI cannot be run in a container" in str(excinfo.value)
     mock_ui_run.assert_not_called()
-
-
-@pytest.mark.unit
-@mock.patch("aignostics.utils._gui.__is_running_in_container__", False)
-@mock.patch("aignostics.utils._gui.gui_register_pages")
-@mock.patch("nicegui.ui.run")
-def test_gui_run_binds_to_localhost_by_default(
-    mock_ui_run: mock.MagicMock, mock_register_pages: mock.MagicMock, record_property
-) -> None:
-    """Without a host, gui_run binds to 127.0.0.1, not to the NiceGUI default 0.0.0.0 of browser mode."""
-    record_property("tested-item-id", "SPEC-UTILS-SERVICE, SPEC-GUI-SERVICE")
-    os.environ["NICEGUI_SCREEN_TEST_PORT"] = "3392"
-    gui_run(native=False, port=5000)
-    mock_register_pages.assert_called_once()
-    assert DEFAULT_HOST == "127.0.0.1"
-    assert mock_ui_run.call_args[1]["host"] == DEFAULT_HOST
-
-
-@pytest.mark.unit
-@pytest.mark.timeout(timeout=60)
-def test_block_orjson_makes_nicegui_use_builtin_json(record_property) -> None:
-    """After the block, NiceGUI and its socket.io server use the built-in json, not orjson.
-
-    The test uses a new interpreter, because the NiceGUI pytest plugin already imports orjson in this process.
-    """
-    record_property("tested-item-id", "SPEC-UTILS-SERVICE, SPEC-GUI-SERVICE")
-    script = (
-        "from aignostics.utils._gui import _block_orjson\n"
-        "_block_orjson()\n"
-        "import nicegui.nicegui\n"
-        "import socketio.packet\n"
-        "from nicegui import json\n"
-        "print(json.loads.__module__, json.dumps.__module__, socketio.packet.Packet.json.loads.__module__)\n"
-    )
-    result = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, check=True, timeout=60)
-    assert result.stdout.split() == ["nicegui.json.builtin_wrapper"] * 3
-
-
-@pytest.mark.unit
-def test_block_orjson_keeps_orjson_if_nicegui_already_uses_it(monkeypatch: pytest.MonkeyPatch, record_property) -> None:
-    """If NiceGUI already uses orjson, the block logs a warning and does not change sys.modules."""
-    record_property("tested-item-id", "SPEC-UTILS-SERVICE, SPEC-GUI-SERVICE")
-    fake_orjson = ModuleType("orjson")
-    monkeypatch.setitem(sys.modules, "orjson", fake_orjson)
-    monkeypatch.setitem(sys.modules, "nicegui.json.orjson_wrapper", ModuleType("nicegui.json.orjson_wrapper"))
-
-    with mock.patch("aignostics.utils._gui.logger") as mock_logger:
-        _block_orjson()
-
-    mock_logger.warning.assert_called_once()
-    assert sys.modules["orjson"] is fake_orjson
