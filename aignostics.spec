@@ -52,7 +52,7 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=['orjson'],  # unpatched CVEs, NiceGUI falls back to the built-in json module
     noarchive=False,
     optimize=2 if platform.system() == "Darwin" else 1,
 )

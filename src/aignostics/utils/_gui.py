@@ -1,13 +1,34 @@
 import platform
+import sys
 from abc import ABC, abstractmethod
 from pathlib import Path
 from types import EllipsisType
+
+from loguru import logger
 
 from ._constants import __is_running_in_container__, __project_name__
 from ._di import locate_subclasses
 
 WINDOW_SIZE = (1280, 768)  # Default window size for the GUI
 BROWSER_RECONNECT_TIMEOUT = 60 * 60 * 24 * 7  # 7 days
+DEFAULT_HOST = "127.0.0.1"  # NiceGUI binds to 0.0.0.0 in browser mode if no host is given
+
+
+def _block_orjson() -> None:
+    """Make NiceGUI use the built-in json module instead of orjson.
+
+    orjson has unpatched vulnerabilities (CVE-2026-111182, CVE-2026-111186, CVE-2026-111189,
+    CVE-2026-120505, CVE-2026-120506). NiceGUI parses each socket.io message from a browser with
+    ``orjson.loads`` and serializes the UI with ``orjson.dumps``. If the import of orjson fails,
+    NiceGUI uses the built-in json module. A ``None`` entry in ``sys.modules`` makes the import fail.
+
+    The block must run before the first import of NiceGUI. If NiceGUI already uses orjson,
+    the function logs a warning and does not change ``sys.modules``.
+    """
+    if "nicegui.json.orjson_wrapper" in sys.modules:
+        logger.warning("NiceGUI was imported before the Launchpad started and uses orjson, which has unpatched CVEs.")
+        return
+    sys.modules["orjson"] = None  # type: ignore[assignment]
 
 
 class BasePageBuilder(ABC):
@@ -58,6 +79,8 @@ def gui_run(  # noqa: PLR0913, PLR0917
         ValueError: If with_notebook is True but notebook_path is None,
             or trying to run native within container.
     """
+    _block_orjson()
+
     from nicegui import native as native_app  # noqa: PLC0415
     from nicegui import ui  # noqa: PLC0415
 
@@ -87,7 +110,7 @@ def gui_run(  # noqa: PLR0913, PLR0917
         native=native,
         reload=watch,
         dark=dark_mode,
-        host=host,
+        host=host or DEFAULT_HOST,
         port=port or native_app.find_open_port(),
         frameless=native and platform.system() == "Darwin",
         show_welcome_message=native is False,
