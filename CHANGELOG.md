@@ -1,5 +1,94 @@
 [🔬 Aignostics Python SDK](https://aignostics.readthedocs.io/en/latest/)
 
+# [v1.6.1](https://github.com/aignostics/python-sdk/compare/v1.6.0..v1.6.1) - 2026-12-11
+
+### 🐛 Bug Fixes
+
+- *(bucket)* Pass download destination to CLI test as a string - ([f9c9556](https://github.com/aignostics/python-sdk/commit/f9c9556c3f2ee54e4316d273f7fbdeffca517a6c))
+- *(ci)* Stop using the GCP service account key ([#773](https://github.com/aignostics/python-sdk/pull/773)) - ([e0f8636](https://github.com/aignostics/python-sdk/commit/e0f8636af820fde5de88ac5cdabcea9c9e95e6d0))
+- *(ci)* Install a pinned and checksum-verified trivy instead of the apt repository - ([ebf2667](https://github.com/aignostics/python-sdk/commit/ebf26673879ca978e2d7bd22b708bfec772112c4))
+- *(deps)* Replace vulnerable orjson with meteorjson ([#802](https://github.com/aignostics/python-sdk/pull/802)) - ([74fb27a](https://github.com/aignostics/python-sdk/commit/74fb27a70d49ff2ac28f63185cfc5747c1990116))
+- *(deps)* Raise the Python floor to 3.11.5 to drop soupsieve 2.10 - ([57f4912](https://github.com/aignostics/python-sdk/commit/57f49121ecb79e9a1a029fd978c121aa272d8765))
+- *(deps)* Update dependency idc-index-data to v25 - ([8f52873](https://github.com/aignostics/python-sdk/commit/8f52873b584e33f6746d24d343b4d13e92307775))
+- *(deps)* Raise joserfc and pyasn1 to fix CVEs - ([3a66828](https://github.com/aignostics/python-sdk/commit/3a668288de3c108a2bef1b0aed8b032b4432452f))
+- *(deps)* Bump opentelemetry-api to 1.45.1 - ([3ea64e2](https://github.com/aignostics/python-sdk/commit/3ea64e2c654b4baec39673b4bc4a96a498b0c81a))
+- *(deps)* Bump virtualenv to >=21.14.9 for five CVEs - ([414b240](https://github.com/aignostics/python-sdk/commit/414b240f3296caff80f0c01d57559786eb51c618))
+- *(deps)* Raise uv floor to 0.13.4 [IIM-96] - ([3983a7d](https://github.com/aignostics/python-sdk/commit/3983a7d8ddba9b2ff5c93bb560baad9d7a9a437e))
+- *(deps)* Raise certifi floor to 2026.10.19 - ([4fa3002](https://github.com/aignostics/python-sdk/commit/4fa300211f5e4ca3faddb625eda19a9016343c51))
+- *(deps)* Raise pip floor to 26.2.2 [IIM-96] - ([07ecae8](https://github.com/aignostics/python-sdk/commit/07ecae855c662380fda54f98f465fa1844ec8ac0))
+- *(lint)* Fix ruff 0.17 and mypy 2.4 findings - ([fd7ad22](https://github.com/aignostics/python-sdk/commit/fd7ad2207385f471235b6a1d7840db6056999708))
+- *(tests)* Set external_id in GUI submit test - ([89e8745](https://github.com/aignostics/python-sdk/commit/89e8745439122623c01761c725296c0bf4d5690d))
+- *(tests)* Accept problem-details body for unknown application - ([a57b21a](https://github.com/aignostics/python-sdk/commit/a57b21aecd98f43e7b9fb4165d4bb051da260ed8))
+- *(tests)* Use HETA 2.1.2 in scheduled tests - ([d75b029](https://github.com/aignostics/python-sdk/commit/d75b029c32aa2d0eaeffae9ba54c41408edad610))
+- *(tests)* Pin production HETA to 2.1.1 - ([6859390](https://github.com/aignostics/python-sdk/commit/6859390c9ffa534cddf465aaa2dec5ca3ba3131d))
+
+### 📚 Documentation
+
+- Rename Atlas H&E-TME to HETA in the user guides [PYSDK-159] ([#746](https://github.com/aignostics/python-sdk/pull/746)) - ([50f7ce5](https://github.com/aignostics/python-sdk/commit/50f7ce5382b6c10233b770f877c3ca948ae86d68))
+- Correct the API guide so its steps run end to end [PYSDK-158] ([#741](https://github.com/aignostics/python-sdk/pull/741)) - ([dd46ee9](https://github.com/aignostics/python-sdk/commit/dd46ee9e8a80417250b71b1a15442493cb3e6b75))
+
+### 🧪 Testing
+
+- *(qupath)* Install only the QuPath package of the current OS - ([e8e31a4](https://github.com/aignostics/python-sdk/commit/e8e31a4dc529067edefe25a643fcd96540cb9d11))
+- Skip e2e tests that read removed GCS test slides - ([e6e522b](https://github.com/aignostics/python-sdk/commit/e6e522b520a9a88b95b5dd6e404a63503de647e7))
+
+### ⚙️ Miscellaneous Tasks
+
+- *(actions)* Add workflow dependency lockfile ([#774](https://github.com/aignostics/python-sdk/pull/774)) - ([ad3eb23](https://github.com/aignostics/python-sdk/commit/ad3eb230f2f759a3e3d5f80cb9552d54b9685a99))
+- *(ci)* Trim GITHUB_TOKEN permissions - ([d0eee9f](https://github.com/aignostics/python-sdk/commit/d0eee9f397997359cea90da06f38fdf610ae49e4))
+- *(codecov)* Upload with OIDC instead of CODECOV_TOKEN - ([b2d0395](https://github.com/aignostics/python-sdk/commit/b2d0395c2375f202d38066d93a8ac669476bbd5b))
+- *(config)* Migrate config renovate.json - ([2b2ce53](https://github.com/aignostics/python-sdk/commit/2b2ce53aee93f14427d643df4a7de5214168ebc8))
+- *(deps)* Lock file maintenance - ([738c81a](https://github.com/aignostics/python-sdk/commit/738c81a09987f3e875b9fe56a8572f679c47bb77))
+- *(deps)* Lock file maintenance ([#781](https://github.com/aignostics/python-sdk/pull/781)) - ([bb8617d](https://github.com/aignostics/python-sdk/commit/bb8617de9c54abad7d1c482c320fc12e160d6c00))
+- *(deps)* Hold transitive updates for 5 days with uv exclude-newer ([#771](https://github.com/aignostics/python-sdk/pull/771)) - ([f3c4b8d](https://github.com/aignostics/python-sdk/commit/f3c4b8d82e7d96a5293f7e404c35c546bb043b80))
+- *(deps)* Lock file maintenance ([#770](https://github.com/aignostics/python-sdk/pull/770)) - ([f150921](https://github.com/aignostics/python-sdk/commit/f150921189080ff2f14ef3dbded5bf13ab560298))
+- *(deps)* Update github actions ([#714](https://github.com/aignostics/python-sdk/pull/714)) - ([4776518](https://github.com/aignostics/python-sdk/commit/477651841708ca1fa7b897b3c53b4eb71e1bab99))
+- *(deps)* Bump authlib, dnspython, msgpack, tornado for pip-audit findings ([#754](https://github.com/aignostics/python-sdk/pull/754)) - ([6094d1f](https://github.com/aignostics/python-sdk/commit/6094d1f25de735e03c52765654db3550dee93e2e))
+- *(deps)* Bump authlib, dnspython, msgpack, tornado for pip-audit findings - ([b53042b](https://github.com/aignostics/python-sdk/commit/b53042b841170c1afbc60a434cfeb05872e6aec8))
+- *(deps)* Bump setuptools to 84.2.1 - ([bcd5d0f](https://github.com/aignostics/python-sdk/commit/bcd5d0f50d57b1b240d62b9092a2199a5c5074ae))
+- *(pre-commit)* Pin hooks to commit shas ([#758](https://github.com/aignostics/python-sdk/pull/758)) - ([f370f00](https://github.com/aignostics/python-sdk/commit/f370f00396c7dba7abd9b9220428702e62002329))
+- *(renovate)* Copy the needed org config and keep the repo rules - ([0f179e5](https://github.com/aignostics/python-sdk/commit/0f179e5101089433b9e7e550b11664d6b6024309))
+- *(renovate)* Stop automerging vulnerability-fix PRs - ([19e947a](https://github.com/aignostics/python-sdk/commit/19e947a3cb6389d92353fccddc90321c448a01d2))
+- *(renovate)* Enable all managers - ([518ae34](https://github.com/aignostics/python-sdk/commit/518ae34b9dd1675afd3813ae8b28b9edded6a5f5))
+- *(tests)* Use test-app 2.2.0 in scheduled tests - ([9d7fc48](https://github.com/aignostics/python-sdk/commit/9d7fc489bf46112a73201543c5dd7e0a4b125cc2))
+- *(tests)* Bump he-tme to 2.1.0 and stop checking output file sizes - ([e7db0a9](https://github.com/aignostics/python-sdk/commit/e7db0a963108e8cb099d691a9a4b2802f94fe7d3))
+- Remove Codecov - ([1b08bf8](https://github.com/aignostics/python-sdk/commit/1b08bf8568801dea7d3371d2f73b627bfbaaf31e))
+- Drop device client IDs, use Ketryx var - ([6b70ed9](https://github.com/aignostics/python-sdk/commit/6b70ed9f64169255131836a6412d91fb079d3f13))
+- Remove Slack release announcement - ([e085c82](https://github.com/aignostics/python-sdk/commit/e085c8215b257c9f49b0c5f74649f5e588fd91a1))
+- Remove Sentry release step - ([325e1da](https://github.com/aignostics/python-sdk/commit/325e1da62dbf632bfbbc294e25c831a0b8fbaf42))
+- Remove Sentry cron monitor check-ins - ([64c49e3](https://github.com/aignostics/python-sdk/commit/64c49e3c300ba23c47fbe640e747e5b809afe9b3))
+- Remove BetterStack heartbeats and badge - ([66e59be](https://github.com/aignostics/python-sdk/commit/66e59be15ef2daaf41c8adf5158214cde681e17b))
+- Remove Claude Code workflows - ([0cc2c56](https://github.com/aignostics/python-sdk/commit/0cc2c56471c778662ce0f37ee9f89e61689c06a4))
+- Install from the lock file - ([69c225d](https://github.com/aignostics/python-sdk/commit/69c225d92bca1bb1dc4ac74aca793c8d2a7abdb6))
+- Install from uv.lock with --locked instead of --frozen - ([24a6330](https://github.com/aignostics/python-sdk/commit/24a6330e02b41e4e0a12d5be18f670283732ea9c))
+- Remove the copier answers file and the template update - ([335cd35](https://github.com/aignostics/python-sdk/commit/335cd356b8cb90317bf6bb4d8f7c037e36c8c6e5))
+- Install 7zip instead of p7zip-rar for Ubuntu 26.04 runners - ([76c0a52](https://github.com/aignostics/python-sdk/commit/76c0a52361d6485fa60f6ef1fa7ba69fa9278945))
+- Remove the dev container setup - ([f2f914b](https://github.com/aignostics/python-sdk/commit/f2f914b06fa2a545413ac0dd8ea4e98291925670))
+- Merge release/v1.6.0 into main - ([6d8d651](https://github.com/aignostics/python-sdk/commit/6d8d651ca37bbc0226917fedb1cd4562dd108295))
+
+### 🛡️ Security
+
+- *(deps)* Update dependency filelock to v4.3.0 [security] - ([cf28897](https://github.com/aignostics/python-sdk/commit/cf28897582ae8657f507ff7d720b6ed8fd748f2c))
+- *(deps)* Update dependency semver to v3.1.3 [security] - ([05765c7](https://github.com/aignostics/python-sdk/commit/05765c721ce4f6bb321ded922c23e20169cf1cc2))
+- *(deps)* Update dependency lxml-html-clean to v0.4.7 [security] - ([090118d](https://github.com/aignostics/python-sdk/commit/090118d3a913a4967027e7487ddfc79f69a50231))
+- *(deps)* Update dependency soupsieve to v4 [security] - ([092c5b7](https://github.com/aignostics/python-sdk/commit/092c5b73321fc28350a0ac5ceee58588598f9b51))
+- *(deps)* Update dependency soupsieve to v4 [security] ([#788](https://github.com/aignostics/python-sdk/pull/788)) - ([56be543](https://github.com/aignostics/python-sdk/commit/56be5432b3bd20f6198dc8b59f3101aa56aa4337))
+- *(deps)* Update dependency tornado to v6.6.1 [security] - ([80a73f7](https://github.com/aignostics/python-sdk/commit/80a73f76927c3afa8f93beb753eede81a2d76f32))
+- *(deps)* Update dependency virtualenv to v21.14.13 [security] ([#745](https://github.com/aignostics/python-sdk/pull/745)) - ([246ca91](https://github.com/aignostics/python-sdk/commit/246ca91e0f148e6dc989b1e089d4eeeb3d8e7a72))
+- *(deps)* Update dependency fastmcp to v3.4.10 [security] ([#749](https://github.com/aignostics/python-sdk/pull/749)) - ([6b84a1a](https://github.com/aignostics/python-sdk/commit/6b84a1a8aa107d278d7f0a8a154f2d492faaaafa))
+- *(deps)* Update dependency filelock to v4.2.1 [security] - ([30b6913](https://github.com/aignostics/python-sdk/commit/30b69133985b8f9a1bf3eb70a1072457a6367eb2))
+- *(deps)* Update dependency nbconvert to v7.17.2 [security] ([#747](https://github.com/aignostics/python-sdk/pull/747)) - ([0d118a6](https://github.com/aignostics/python-sdk/commit/0d118a6e4696bac6b11a64ea97e4451a6eef7ed2))
+- *(deps)* Update dependency certifi to v2026.10.19 [security] ([#738](https://github.com/aignostics/python-sdk/pull/738)) - ([caf9845](https://github.com/aignostics/python-sdk/commit/caf98459a52b32bc0f31bcefe415cc17a94e8a91))
+- *(deps)* Update dependency aiohttp to v3.14.4 [security] ([#737](https://github.com/aignostics/python-sdk/pull/737)) - ([d00c2c3](https://github.com/aignostics/python-sdk/commit/d00c2c3153202077481b57524f9da2f0b5d9ede9))
+- *(deps)* Update dependency uv to v0.13.4 [security] ([#739](https://github.com/aignostics/python-sdk/pull/739)) - ([2cbf359](https://github.com/aignostics/python-sdk/commit/2cbf3596676f3a73acfcace1e2a914694e8477e2))
+- *(deps)* Update dependency pillow to v13 [security] ([#740](https://github.com/aignostics/python-sdk/pull/740)) - ([65fb05d](https://github.com/aignostics/python-sdk/commit/65fb05d6579c56e8feb64c4c454eb424bdab29bd))
+- *(renovate)* Open only security updates - ([bcc094b](https://github.com/aignostics/python-sdk/commit/bcc094bb0eff0b4116790f0083a465c528ee1ef8))
+- *(renovate)* Remove the security-tool release-age exemption - ([4b92013](https://github.com/aignostics/python-sdk/commit/4b920131b2228deaaeeb60b704177b98caf87da0))
+
+
+
+* @ameliefroessl made their first contribution in [#799](https://github.com/aignostics/python-sdk/pull/799)
+
 # [v1.6.0](https://github.com/aignostics/python-sdk/compare/v1.5.0..v1.6.0) - 2026-10-19
 
 ### ⛰️  Features
